@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trần Kim Vinh – Junior Frontend Developer. Portfolio home page.">
+  <meta property="og:title" content="Trần Kim Vinh – Portfolio">
+  <meta property="og:description" content="Welcome to Trần Kim Vinh's personal portfolio website.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Trần Kim Vinh – Home</title>
+</head>
+<body>
+
+<!-- HEADER & NAV -->
+<header class="site-header">
+  <div class="nav-inner">
+    <span class="nav-logo">Vinh<span>.</span>dev</span>
+    <button class="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="policy.html">Policy</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <h1>Hi, I'm Trần Kim Vinh 👋</h1>
+  <p>IT Student at International University, passionate about web development and building clean, responsive interfaces.</p>
+  <a href="projects.html" class="btn btn-primary">View My Work</a>
+  &nbsp;
+  <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+</section>
+
+<!-- ABOUT SNAPSHOT -->
+<div class="page-wrapper">
+  <section aria-labelledby="about-heading">
+    <h2 class="section-title" id="about-heading">Who Am I?</h2>
+    <p class="section-subtitle">A quick intro about me</p>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>🎓 Education</h3>
+        <p>Bachelor of IT at International University – VNU HCM (2023–2027). Passionate about web technologies and UI design.</p>
+      </div>
+      <div class="card">
+        <h3>💻 Skills</h3>
+        <p>HTML5, CSS3, JavaScript, Figma, Git, Responsive Design, Accessibility, and Technical Writing.</p>
+      </div>
+      <div class="card">
+        <h3>🌍 Experience</h3>
+        <p>Always open to new opportunities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile progress (bonus: meter/progress) -->
+  <section aria-labelledby="profile-heading" style="margin-top:3rem;">
+    <h2 class="section-title" id="profile-heading">Profile Completion</h2>
+    <p>My portfolio is <output id="profileOutput">75%</output> complete.</p>
+    <progress id="profileProgress" max="100" value="0" aria-label="Profile completion" style="width:100%;height:18px;margin-top:0.5rem;"></progress>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Trần Kim Vinh. All rights reserved. | <a href="policy.html">Privacy Policy</a></p>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // update output text
+  const prog = document.getElementById('profileProgress');
+  const out  = document.getElementById('profileOutput');
+  if (prog && out) { prog.value = 75; out.value = '75%'; }
+</script>
+</body>
+</html>

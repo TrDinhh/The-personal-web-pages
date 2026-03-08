@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Trần Kim Vinh – send a message or project enquiry.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Contact – Trần Kim Vinh</title>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <span class="nav-logo">Vinh<span>.</span>dev</span>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="policy.html">Policy</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrapper">
+  <h1 class="section-title">Contact Me</h1>
+  <p class="section-subtitle">Have a project or question? Fill in the form below.</p>
+
+  <!-- =============================================
+       FULL-FEATURED CONTACT FORM
+       Covers ALL required input types from lab spec
+       ============================================= -->
+  <form id="contactForm" action="#" method="post" novalidate aria-label="Contact form">
+
+    <!-- Hidden field -->
+    <input type="hidden" name="form_id" value="contact_v1">
+
+    <!-- ---- Personal Info ---- -->
+    <fieldset>
+      <legend>Personal Information</legend>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fullname">Full Name *</label>
+          <input type="text" id="fullname" name="fullname"
+                 placeholder="Nguyen Van A"
+                 required minlength="2" maxlength="100"
+                 aria-required="true"
+                 pattern="[A-Za-zÀ-ỹ\s]{2,100}">
+          <span class="error-msg" role="alert">Please enter your full name (letters only).</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email"
+                 placeholder="you@example.com"
+                 required aria-required="true">
+          <span class="error-msg" role="alert">Please enter a valid email address.</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone"
+                 placeholder="+84 901 234 567"
+                 pattern="[\+0-9\s\-]{7,20}"
+                 aria-describedby="phone-hint">
+          <small id="phone-hint" style="color:var(--medium);font-size:.8rem;">Format: +84 9xx xxx xxx</small>
+        </div>
+
+        <div class="form-group">
+          <label for="age">Your Age</label>
+          <input type="number" id="age" name="age"
+                 placeholder="22"
+                 min="16" max="99" step="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="website">Your Website (optional)</label>
+        <input type="url" id="website" name="website"
+               placeholder="https://yoursite.com">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Create a Secure Passphrase *</label>
+        <input type="password" id="password" name="password"
+               placeholder="Min 8 characters"
+               required minlength="8"
+               aria-required="true">
+        <span class="error-msg" role="alert">Passphrase must be at least 8 characters.</span>
+      </div>
+    </fieldset>
+
+    <!-- ---- Project Details ---- -->
+    <fieldset>
+      <legend>Project Details</legend>
+
+      <div class="form-group">
+        <label for="service">Service Required *</label>
+        <select id="service" name="service" required aria-required="true">
+          <option value="" disabled selected>– Select a service –</option>
+          <optgroup label="Web Development">
+            <option value="landing">Landing Page</option>
+            <option value="portfolio">Portfolio Site</option>
+            <option value="ecommerce">E-Commerce Store</option>
+          </optgroup>
+          <optgroup label="Design">
+            <option value="ui">UI/UX Design</option>
+            <option value="branding">Brand Identity</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option value="consult">Consultation</option>
+            <option value="other">Other</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- datalist for tech stack -->
+      <div class="form-group">
+        <label for="techstack">Preferred Tech Stack</label>
+        <input type="text" id="techstack" name="techstack"
+               list="tech-options"
+               placeholder="e.g. HTML, CSS, React">
+        <datalist id="tech-options">
+          <option value="HTML + CSS + Vanilla JS">
+          <option value="React + Tailwind CSS">
+          <option value="Vue.js + Bootstrap">
+          <option value="Next.js + TypeScript">
+          <option value="WordPress">
+          <option value="Webflow">
+        </datalist>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="deadline">Desired Deadline</label>
+          <input type="date" id="deadline" name="deadline"
+                 min="2025-01-01">
+        </div>
+        <div class="form-group">
+          <label for="theme-color">Brand Colour</label>
+          <input type="color" id="theme-color" name="theme_color" value="#2563eb">
+        </div>
+      </div>
+
+      <!-- Range + output (bonus) -->
+      <div class="form-group">
+        <label for="budget">Estimated Budget (USD): <output id="budgetOutput">$500</output></label>
+        <input type="range" id="budget" name="budget"
+               min="100" max="5000" step="100" value="500"
+               aria-describedby="budgetOutput"
+               style="width:100%;cursor:pointer;">
+      </div>
+
+      <!-- File upload -->
+      <div class="form-group">
+        <label for="brief">Upload Project Brief (PDF/DOCX)</label>
+        <input type="file" id="brief" name="brief"
+               accept=".pdf,.doc,.docx"
+               aria-describedby="file-hint">
+        <small id="file-hint" style="color:var(--medium);font-size:.8rem;">Max 10 MB. PDF or Word only.</small>
+      </div>
+    </fieldset>
+
+    <!-- ---- Preferences ---- -->
+    <fieldset>
+      <legend>Preferences &amp; Availability</legend>
+
+      <div class="form-group">
+        <p style="font-weight:600;margin-bottom:.5rem;">Preferred Contact Method *</p>
+        <div class="radio-group" role="radiogroup" aria-required="true">
+          <label><input type="radio" name="contact_method" value="email" required> Email</label>
+          <label><input type="radio" name="contact_method" value="phone"> Phone</label>
+          <label><input type="radio" name="contact_method" value="whatsapp"> WhatsApp</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <p style="font-weight:600;margin-bottom:.5rem;">Available Days</p>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="days" value="mon"> Mon</label>
+          <label><input type="checkbox" name="days" value="tue"> Tue</label>
+          <label><input type="checkbox" name="days" value="wed"> Wed</label>
+          <label><input type="checkbox" name="days" value="thu"> Thu</label>
+          <label><input type="checkbox" name="days" value="fri"> Fri</label>
+          <label><input type="checkbox" name="days" value="sat"> Sat</label>
+          <label><input type="checkbox" name="days" value="sun"> Sun</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message / Project Description *</label>
+        <textarea id="message" name="message"
+                  rows="5"
+                  placeholder="Tell me about your project, goals, and timeline..."
+                  required minlength="20"
+                  aria-required="true"></textarea>
+        <span class="error-msg" role="alert">Please provide at least 20 characters.</span>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <input type="checkbox" name="agree_policy" required aria-required="true">
+          I have read and agree to the <a href="policy.html" target="_blank">Privacy Policy</a> *
+        </label>
+      </div>
+    </fieldset>
+
+    <div>
+      <button type="submit" class="btn-submit">Send Message 🚀</button>
+      <button type="reset"  class="btn-reset">Reset</button>
+    </div>
+
+  </form>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Trần Kim Vinh. | <a href="policy.html">Privacy Policy</a></p>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Friendly client-side validation feedback
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (this.checkValidity()) {
+      alert('✅ Thank you! Your message has been sent.');
+      this.reset();
+    } else {
+      this.reportValidity();
+    }
+  });
+</script>
+</body>
+</html>

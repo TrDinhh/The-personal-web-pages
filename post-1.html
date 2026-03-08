@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Getting Started with CSS Grid – practical guide by Trần Kim Vinh.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>CSS Grid Guide – Trần Kim Vinh Blog</title>
+  <style>
+    .post-body { max-width: 720px; }
+    .post-body h2 { margin: 2rem 0 .75rem; color: var(--primary); }
+    .post-body p  { margin-bottom: 1rem; color: var(--medium); }
+    .post-body pre { background: var(--dark); color: #e2e8f0; padding: 1rem 1.25rem; border-radius: var(--radius); overflow-x: auto; margin-bottom: 1rem; font-size: .9rem; line-height: 1.6; }
+    .post-body code { font-family: monospace; }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <span class="nav-logo">Vinh<span>.</span>dev</span>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="policy.html">Policy</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrapper">
+  <a href="blog.html" class="back-link">← Back to Blog</a>
+
+  <article class="post-body">
+    <header>
+      <h1 class="section-title">Getting Started with CSS Grid</h1>
+      <p style="color:var(--medium);margin-bottom:2rem;">📅 March 1, 2026 &nbsp;|&nbsp; ⏱ 10 min read &nbsp;|&nbsp; 🏷 CSS, Layout</p>
+    </header>
+
+    <figure>
+      <img src="https://picsum.photos/seed/cssgrid/720/320"
+           alt="Visual representation of a CSS grid layout with coloured cells"
+           loading="lazy" width="720" height="320"
+           style="border-radius:var(--radius);width:100%;height:auto;">
+      <figcaption>CSS Grid makes complex layouts straightforward to express.</figcaption>
+    </figure>
+
+    <h2>What is CSS Grid?</h2>
+    <p>CSS Grid is a two-dimensional layout system built into browsers that lets you define rows and columns and place elements into specific grid areas. Unlike Flexbox (which is one-dimensional), Grid handles both axes simultaneously.</p>
+
+    <h2>A Minimal Grid Example</h2>
+    <p>Here's all you need to create a three-column responsive grid:</p>
+    <pre><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}</code></pre>
+
+    <h2>Auto-fill vs Auto-fit</h2>
+    <p>Use <code>auto-fill</code> to always fill available space with as many columns as fit, and <code>auto-fit</code> to collapse empty tracks so items stretch to fill the row:</p>
+    <pre><code>/* Responsive without media queries */
+grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));</code></pre>
+
+    <h2>Named Grid Areas</h2>
+    <p>You can name areas of your grid for highly readable layout code:</p>
+    <pre><code>.layout {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 250px 1fr;
+  gap: 1rem;
+}
+header { grid-area: header; }
+aside  { grid-area: sidebar; }
+main   { grid-area: main; }
+footer { grid-area: footer; }</code></pre>
+
+    <h2>Conclusion</h2>
+    <p>CSS Grid is one of the most powerful tools in a frontend developer's arsenal. Start with a simple three-column grid, explore <code>minmax()</code>, and work your way up to named areas. Happy coding!</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Trần Kim Vinh. | <a href="policy.html">Privacy Policy</a></p>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
